@@ -5,6 +5,21 @@ from docx import Document
 
 st.set_page_config(page_title="Gene-Edited Crop Evaluator", layout="wide")
 
+# Global styling for every st.radio (all multiple-choice and yes/no questions):
+# put each selection circle level with the FIRST line of its option text instead of
+# centring it on a multi-line option, and space the options apart.
+st.markdown(
+    """
+    <style>
+    div[data-testid="stRadio"] div[role="radiogroup"] { gap: 0.6rem; }
+    /* each option: label[data-testid="stRadioOption"] > div (flex: circle + text) */
+    div[data-testid="stRadio"] [data-testid="stRadioOption"] > div { align-items: flex-start !important; }
+    div[data-testid="stRadio"] [data-testid="stRadioOption"] > div > div:first-child { margin-top: 0.2rem; }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 # ---------------------------------------------------------------------------
 # Case Study Data (Closed-Loop, Zero External API Calls)
 # ---------------------------------------------------------------------------
@@ -216,72 +231,81 @@ STEPS = [
         ],
     },
     {
-        "name": "Classification & Evidence Evaluation (SDN Type & Off-Target Risk)",
-        "items": [
-            {
-                "id": "2.1",
-                "type": "text",
-                "title": "SDN Classification & Off-Target Evidence",
-                "prompt": (
-                    "How would you classify **Sicilian Rouge High GABA (`#87-17`)** (**SDN-1, SDN-2, or SDN-3**), "
-                    "and what specific molecular edit and off-target validation tools justify your conclusion? "
-                    "*(Cite `SDN1_case_studyA.docx` / `Ishii, 2025`.)*"
-                ),
-                "rubric": {
-                    "sdn1": {
-                        "label": "(1) the exact **SDN classification**",
-                        "keywords": ["sdn-1", "sdn1"],
-                    },
-                    "mechanism": {
-                        "label": "(2) whether an exogenous donor template was used, **whether any foreign DNA remains in the final product**, and what edit occurred in **`SlGAD3`**",
-                        "keywords": ["single-base", "single base", "insertion", "slgad3", "no template", "template-free", "no exogenous", "no foreign"],
-                    },
-                    "off_target": {
-                        "label": "(3) the ***in silico* off-target tools** used (`CRISPRdirect` / `Cas-OFFinder`) [Ishii, 2025]",
-                        "keywords": ["crisprdirect", "cas-offinder", "in silico", "off-target"],
-                    },
-                },
-                "summary_md": (
-                    "- **SDN Classification:** **SDN-1** (template-free targeted modification) [Ishii, 2025].\n"
-                    "- **DNA Repair & Edit:** CRISPR-Cas9 **single-base insertion in `SlGAD3`** (truncating the C-terminal autoinhibitory domain) with no foreign DNA remaining.\n"
-                    "- **Off-Target Validation:** *In silico* prediction via **`CRISPRdirect`** and **`Cas-OFFinder`** [Ishii, 2025]."
-                ),
-            },
-        ],
-    },
-    {
         "name": "Global Regulatory Pathway & Analytical Traceability",
         "items": [
             {
-                "id": "3.1",
-                "type": "text",
+                "id": "2.1",
+                "type": "mcq",
                 "title": "Regulatory Comparison & Traceability",
-                "prompt": (
-                    "Compare how `#87-17` is regulated in **at least two contrasting jurisdictions** "
-                    "(e.g., Japan/USA/Philippines/Singapore/Canada vs. EU/New Zealand/South Korea), and explain why "
-                    "the absence of foreign DNA creates a **traceability and organic-coexistence dilemma** "
-                    "(`Ishii & Ishii, 2022`; `Song et al., 2026`)."
+                "context": (
+                    "#### 1. Exempt / Product-Based Jurisdictions\n"
+                    "These jurisdictions evaluate the final plant product rather than the editing technique. When a genome-edited "
+                    "crop contains no foreign (transgenic) DNA and resembles a change that could happen naturally or via conventional "
+                    "breeding, it is typically exempt from full GMO approval—requiring either prior consultation/notification or no "
+                    "pre-market approval at all.\n"
+                    "- **Japan:** SDN-1 crops without foreign DNA are exempt from the Cartagena Law, requiring pre-release consultation "
+                    "and public notification with MHLW and MAFF.\n"
+                    "- **United States:** Regulated primarily by product/plant-pest risk rather than process; many transgene-free edits "
+                    "face a lighter pathway than transgenic GMOs (note: following a December 2024 court ruling overturning the 2020 "
+                    "SECURE Rule exemptions, USDA-APHIS reverted to pre-2020 regulatory-status reviews rather than automatic exemptions).\n"
+                    "- **Philippines:** Uses a Plant Breeding Innovation (PBI) framework under DA–Bureau of Plant Industry (BPI) to issue "
+                    "Certificates of Non-Coverage exempting qualifying non-transgenic edits.\n"
+                    "- **Singapore:** The Singapore Food Agency (SFA) assesses gene-edited foods case-by-case through developer "
+                    "consultation; products without foreign DNA are not treated as GM food requiring pre-market GMO approval "
+                    "(SFA cleared `#87-17` on October 30, 2025).\n"
+                    "- **Canada:** Health Canada's 2022 guidance treats gene-edited plants without foreign DNA as non-novel unless the "
+                    "change raises a new safety concern, so they need no pre-market novel-food assessment (Health Canada determined "
+                    "`#87-17` a non-novel food on May 14, 2026).\n"
+                    "- **Australia:** The Office of the Gene Technology Regulator (OGTR) explicitly excludes SDN-1 edits (no "
+                    "template/foreign DNA) from the GMO definition.\n"
+                    "- **India:** Exempted SDN-1 and SDN-2 genome-edited plants lacking foreign DNA from GMO regulation in 2022.\n"
+                    "- **Argentina & Brazil:** Both assess edits case-by-case first and exempt non-transgenic SDN-1/SDN-2 lines from "
+                    "full GMO regulations.\n"
+                    "- **England (UK):** Under the Precision Breeding Act 2023, precision-bred organisms (PBOs) are no longer regulated "
+                    "as GMOs as of November 2025.\n\n"
+                    "#### 2. Strict / Process-Based Jurisdictions\n"
+                    "These jurisdictions focus on how the organism was made. Because modern biotechnology (like CRISPR-Cas9) was used, "
+                    "SDN-1 crops are treated under full GMO regulations—requiring pre-market risk assessments, traceability, and "
+                    "mandatory GMO labeling.\n"
+                    "- **European Union (EU):** Historically governed by the 2018 Court of Justice ruling treating all genome-edited "
+                    "plants as GMOs. Although the EU adopted new NGT rules in April 2026 creating a lighter \"NGT-1\" category for "
+                    "conventional-like edits, that framework is not expected to apply until mid-2028, meaning full GMO rules still "
+                    "govern during the transition.\n"
+                    "- **New Zealand:** Regulates genome-edited organisms under its existing GMO framework via the Environmental "
+                    "Protection Authority (EPA), treating techniques developed after July 1998 as GMOs.\n"
+                    "- **South Africa:** Applies standard GMO regulations directly to genome-edited agricultural products.\n\n"
+                    "#### Key Reference Links\n"
+                    "- [Global Gene Editing Regulation Tracker & Index](https://crispr-gene-editing-regs-tracker.geneticliteracyproject.org)\n"
+                    "- [2026 US & EU Gene-Edited Crops Guide (PerspireIP)](https://perspireip.com/blog/gene-edited-crops-regulation-us-eu/)\n"
+                    "- [EU NGT Rules Adoption Update (Food Safety Magazine, April 2026)]"
+                    "(https://food-safety.com/articles/11382-eu-introduces-regulations-for-crops-bred-through-new-genomic-techniques)\n"
+                    "- [Global Differences in GMO & Gene-Editing Regulation (Plantae, March 2026)]"
+                    "(https://plantae.org/global-differences-in-regulation-of-genetically-modified-crops-the-history-and-where-we-are-going/)\n"
+                    "- [Global Regulatory Trends in Agriculture (PMC11375430)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11375430/)"
                 ),
-                "rubric": {
-                    "exempt_jurisdictions": {
-                        "label": "at least **one cleared/exempt jurisdiction** (Japan Cartagena exemption, USA USDA-APHIS AIR `20-140-01`, Philippines `BPI-PBI-CNC No. 24-001`, Singapore SFA, Canada Health Canada)",
-                        "keywords": ["japan", "usa", "u.s.", "united states", "aphis", "usda", "philippines", "singapore", "canada", "cartagena"],
-                    },
-                    "strict_jurisdictions": {
-                        "label": "at least **one stricter/process-based regime** (EU, NZ, South Korea)",
-                        "keywords": ["eu", "europe", "european union", "new zealand", "south korea", "korea", "gmo"],
-                    },
-                    "traceability": {
-                        "label": "how lacking foreign DNA complicates **organic exclusion and Class 2/3 detection** [Song et al., 2026]",
-                        "keywords": ["traceability", "organic", "class 2", "class 3", "no foreign dna", "distinguish", "maff"],
-                    },
-                },
-                "summary_md": (
-                    "- **5 Cleared Jurisdictions (No Foreign Sales Confirmed as of Dec 2026):** Japan (Cartagena exemption + MHLW/MAFF), "
-                    "USA (USDA-APHIS AIR `20-140-01`), Philippines (`BPI-PBI-CNC No. 24-001`), Singapore (SFA, Oct 30, 2025), and Canada (Health Canada non-novel food, May 14, 2026).\n"
-                    "- **Stricter Contrasts:** Treated as regulated or transitional under process-based frameworks (e.g., EU, New Zealand, South Korea) [Lukasiewicz & Smulders, 2026].\n"
-                    "- **Traceability & Organic Coexistence:** Without foreign DNA, proving a crop is not a GMO is difficult (`Ishii & Ishii, 2022`); "
-                    "MAFF's organic exclusion review (initiated Dec 2019) remained pending as of 2025; maps to **Class 2/3 target-information challenges** [Song et al., 2026]."
+                "prompt": (
+                    "Strict, process-based jurisdictions (such as the EU, New Zealand, and South Africa) regulate SDN-1 genome-edited "
+                    "crops under GMO rules that require border enforcement, traceability, and mandatory labeling. Why does the "
+                    "Sicilian Rouge High GABA tomato (`#87-17`) create a major traceability and organic-coexistence dilemma for these "
+                    "jurisdictions (Ishii & Ishii, 2022; Song et al., 2026)?"
+                ),
+                "options": [
+                    "A. Absence of foreign DNA and lack of a process signature: Traditional GMO tests scan for foreign DNA tags. Because #87-17 carries only a single-base insertion in its own SlGAD3 gene and no foreign DNA, labs cannot easily prove how the edit was made—complicating border enforcement and keeping organic supply chains strictly \"non-genome-edited\" (as seen with MAFF's pending organic-standards review).",
+                    "B. Zero-tolerance rules for conventional mutagenesis: Strict jurisdictions apply a 0.0% threshold to all induced mutations—including traditional radiation and chemical breeding—forcing organic certifiers to reject conventional varieties alongside genome-edited ones.",
+                    "C. Over-reliance on a mandatory global reference database: Border agencies already share a single, mandatory international database with exact target sequences and flanking DNA for every commercialized SDN-1 crop, so routine screening flags unknown edits automatically.",
+                ],
+                "correct": 0,
+                "hint": "What do standard GMO detection tests look for, and is that present in `#87-17`?",
+                "explanation": (
+                    "- **Why A is right:** Literature distinguishes between detecting a genotype (the DNA sequence change) and "
+                    "verifying the process (how it occurred). Because `#87-17` has no foreign DNA, traditional PCR screens miss it, and "
+                    "even sequencing cannot tell a CRISPR-Cas9 single-base insertion apart from a natural mutation—creating enforcement "
+                    "and organic-coexistence gaps (Ishii & Ishii, 2022; Song et al., 2026).\n"
+                    "- **Why B is wrong:** In the EU, GMO labeling uses a 0.9% adventitious-presence threshold, and conventional "
+                    "mutagenesis (e.g., radiation/chemical breeding) is historically exempt from GMO rules rather than subject to a "
+                    "0.0% ban.\n"
+                    "- **Why C is wrong:** No mandatory, harmonized global database exists; detection researchers specifically flag "
+                    "data gaps and non-harmonized disclosures across countries as a primary hurdle for border enforcement."
                 ),
             },
         ],
@@ -290,7 +314,7 @@ STEPS = [
         "name": "Biocontainment & Environmental Release",
         "items": [
             {
-                "id": "4.1",
+                "id": "3.1",
                 "type": "text",
                 "title": "Biocontainment Risk",
                 "prompt": "Identify **at least one biocontainment/environmental-release risk** for `#87-17` seedlings.",
@@ -315,7 +339,7 @@ STEPS = [
         ),
         "items": [
             {
-                "id": "5.1",
+                "id": "4.1",
                 "type": "mcq",
                 "title": "Strengthening Off-Target & Molecular Evidence",
                 "prompt": (
@@ -340,7 +364,7 @@ STEPS = [
                 ),
             },
             {
-                "id": "5.2",
+                "id": "4.2",
                 "type": "mcq",
                 "title": "Labeling & Public Trust",
                 "prompt": (
@@ -366,7 +390,7 @@ STEPS = [
                 ),
             },
             {
-                "id": "5.3",
+                "id": "4.3",
                 "type": "mcq",
                 "title": "Post-Release Environmental Monitoring",
                 "prompt": (
@@ -439,7 +463,7 @@ def report_entry(item, status, answer=None, reason=None):
         lines.append(f"- **Selected:** {answer}")
         if status != "Independent Pass":
             lines.append(f"- **Correct answer:** {item['options'][item['correct']]}")
-        lines.append(f"- **Explanation:** {item['explanation']}")
+        lines.append(explanation_md(item, indent="- "))
     elif item["type"] == "yesno":
         lines.append(f"- **{item['prompt']}** {answer}")
         if reason:
@@ -449,6 +473,17 @@ def report_entry(item, status, answer=None, reason=None):
             lines.append(f"- **Your response:** {answer.strip()}")
         lines.append(item["summary_md"])
     return "\n".join(lines)
+
+
+def explanation_md(item, indent=""):
+    """Explanation as Markdown: inline text, or a bullet list when it is written as one."""
+    expl = item["explanation"]
+    if expl.startswith("- "):
+        if not indent:  # top level: blank line so Markdown renders the list
+            return f"**Explanation:**\n\n{expl}"
+        # nested under a report bullet
+        return f"{indent}**Explanation:**\n" + "\n".join(f"    {line}" for line in expl.split("\n"))
+    return f"{indent}**Explanation:** {expl}"
 
 
 def step_status(step_index):
@@ -599,7 +634,7 @@ with left_col:
     st.subheader("💬 Guided Q&A Facilitator")
 
     if completed:
-        st.success("All 5 steps completed! Review your finalized report on the right and click **Download Report (.docx)**.")
+        st.success(f"All {len(STEPS)} steps completed! Review your finalized report on the right and click **Download Report (.docx)**.")
     else:
         s, item = ITEMS[st.session_state.idx]
         step = STEPS[s]
@@ -630,7 +665,7 @@ with left_col:
                     icon="✅",
                 )
             if item["type"] == "mcq":
-                st.markdown(f"**Explanation:** {item['explanation']}")
+                st.markdown(explanation_md(item))
             if st.button(next_label(), type="primary", use_container_width=True):
                 advance()
                 st.rerun()
