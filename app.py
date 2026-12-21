@@ -20,7 +20,8 @@ st.set_page_config(page_title="Gene-Edited Crop Evaluator", layout="wide")
 APP_DIR = Path(__file__).parent
 DOCS_DIR = APP_DIR / "docs"
 MAX_WEB_CHARS = 60_000  # cap per web page so one long page can't dominate the context
-# Documents sent to Gemini by default (the case study plus the papers system_prompt.txt cites)
+# Documents sent to Gemini by default (the case study, the papers system_prompt.txt cites,
+# and the PDFs that replace blocked web links)
 DEFAULT_DOCS = [
     "SDN1_case_studyA.docx",
     "Ahmad_2027.pdf",
@@ -28,6 +29,10 @@ DEFAULT_DOCS = [
     "Lukasiewicz_2026.pdf",
     "Venkataraman_2025.pdf",
     "Ishii_2025.pdf",
+    "Nonaka_2017.pdf",
+    "Ezura_2022.pdf",
+    "APHIS_USDA_response.pdf",
+    "ISAAA_crop_biotech_update.pdf",
 ]
 
 

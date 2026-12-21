@@ -62,9 +62,7 @@ You MUST respond with valid JSON matching this exact schema on every turn. Do NO
 # WEB SOURCES
 The app fetches the pages below and appends their text to the reference library under "WEB SOURCE: <url>". Cite them by site/author and year. If a source is marked unavailable, do not invent its content.
 - `https://smartagri.jp/en/p/17436/`
-- `https://www.researchgate.net/publication/318829074_Efficient_increase_of_G-aminobutyric_acid_GABA_content_in_tomato_fruits_by_targeted_mutagenesis`
 - `https://www.frontiersin.org/journals/genome-editing/articles/10.3389/fgeed.2022.899154/full`
-- `https://academic.oup.com/pcp/article/63/6/731/6564444?login=false`
 - `https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Japan%20Determines%20Genome%20Edited%20Tomato%20Will%20Not%20be%20Regulated%20as%20GE_Tokyo_Japan_12-10-2020`
 - `https://www.global.hokudai.ac.jp/blog/clearer-distinction-needed-between-gmos-and-genome-edited-organisms/`
 - `https://v3.okseed.jp/`
@@ -73,5 +71,9 @@ The app fetches the pages below and appends their text to the reference library 
 - `https://www.mdpi.com/2071-1050/15/12/9662`
 - `https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.535764/full`
 - `https://pmc.ncbi.nlm.nih.gov/articles/PMC11375427/`
-- `https://www.aphis.usda.gov/sites/default/files/20-140-01_air_response_signed.pdf`
-- `https://www.isaaa.org/kc/cropbiotechupdate/article/default.asp?ID=21852`
+
+# SOURCES PROVIDED AS PDFs (their web pages block automated access)
+- Nonaka et al., 2017, Sci Rep 7:7057 (ResearchGate 318829074): docs/Nonaka_2017.pdf
+- Ezura, 2022, Plant Cell Physiol 63(6):731 (academic.oup.com): docs/Ezura_2022.pdf
+- USDA-APHIS AIR response 20-140-01 to Sanatech Seed: docs/APHIS_USDA_response.pdf
+- ISAAA Crop Biotech Update, June 10 2026, "Canada Clears Gene-Edited High-GABA Tomato as Safe Non-Novel Food": docs/ISAAA_crop_biotech_update.pdf
