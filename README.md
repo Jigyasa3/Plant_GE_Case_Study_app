@@ -30,3 +30,4 @@ streamlit run app.py
 1. Go to Streamlit Community Cloud (share.streamlit.io) and sign in with GitHub.
 2. Click **Create app** → select your repository, branch (`main`), and `gmo_evaluator/app.py`.
 3. Click **Deploy**.
+4. App link **https://plant-ge-case-study-app.streamlit.app/**
